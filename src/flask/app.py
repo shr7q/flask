@@ -1012,8 +1012,7 @@ class Flask(App):
         try:
             request_started.send(self, _async_wrapper=self.ensure_sync)
             rv = self.preprocess_request(ctx)
-            if rv is None:
-                rv = self.dispatch_request(ctx)
+            rv = self.dispatch_request(ctx) if rv is None else rv
         except Exception as e:
             rv = self.handle_user_exception(ctx, e)
         return self.finalize_request(ctx, rv)
